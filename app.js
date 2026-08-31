@@ -839,16 +839,240 @@ const TOOLS = [
   }
 ];
 
+
+const CATEGORY_CONFIG = {
+  framework: {
+    label: 'Framework',
+    summary: 'Shape the problem before the organization commits to an answer.'
+  },
+  bias: {
+    label: 'Bias',
+    summary: 'Pressure-test judgment where politics, confidence, or speed can distort the call.'
+  },
+  tool: {
+    label: 'Tool',
+    summary: 'Turn ambiguity into evidence, alignment, and a practical next move.'
+  }
+};
+
+const SECTION_CONFIG = {
+  framework: {
+    eyebrow: 'Strategic architecture',
+    metric: 'Used to frame growth, cost, market entry, and portfolio choices.'
+  },
+  bias: {
+    eyebrow: 'Decision hygiene',
+    metric: 'Used to challenge overconfidence, inertia, and noisy executive narratives.'
+  },
+  tool: {
+    eyebrow: 'Execution discipline',
+    metric: 'Used to accelerate problem-solving, stakeholder alignment, and recommendation quality.'
+  }
+};
+
+const STRATEGIC_PATHS = [
+  {
+    title: 'Diagnose before you debate',
+    summary: 'Start with structure so the room discusses the right problem, not just the loudest opinion.',
+    concepts: ['mece', 'issue-trees', 'porters-5-forces', 'pestel']
+  },
+  {
+    title: 'Make the decision legible',
+    summary: 'Convert ambiguity into a choice architecture leaders can evaluate in minutes.',
+    concepts: ['hypothesis-driven', 'decision-matrix', 'scenario-planning', 'stakeholder-mapping']
+  },
+  {
+    title: 'Win the room',
+    summary: 'Translate analysis into narrative, timing, and language that moves executives to action.',
+    concepts: ['pyramid-principle', 'mckinsey-7s', 'confirmation-bias', 'status-quo-bias']
+  }
+];
+
+const BOARDROOM_PRIORITIES = ['mece', 'issue-trees', 'hypothesis-driven', 'pyramid-principle', 'scenario-planning', 'stakeholder-mapping'];
+
+const CONCEPT_DETAILS = {
+  mece: {
+    signal: 'The fastest way to turn a messy brief into a governed workplan.',
+    whenToUse: 'Use it when multiple teams are defining the same problem differently and analysis is at risk of overlap or omission.',
+    typicalOutput: 'A clean issue tree, workstream split, or market segmentation logic.',
+    watchout: 'False neatness is dangerous. If the buckets are elegant but not decision-relevant, the team will analyze the wrong thing with great discipline.',
+    prompts: ['What are the only buckets that matter for this decision?', 'Where could double-counting or blind spots distort the answer?'],
+    tags: ['Problem structuring', 'Workplan design']
+  },
+  'porters-5-forces': {
+    signal: 'A sharp profitability lens for separating attractive markets from heroic stories.',
+    whenToUse: 'Use it before market entry, pricing resets, or strategy discussions where growth is being confused with economic attractiveness.',
+    typicalOutput: 'A pressure map of profit pools, bargaining power, and structural threats.',
+    watchout: 'Do not stop at labels. The value comes from quantifying the force that matters most and linking it to a strategic move.',
+    prompts: ['Which force can destroy returns fastest?', 'What would have to change structurally for this market to become attractive?'],
+    tags: ['Market attractiveness', 'Competitive economics']
+  },
+  'mckinsey-7s': {
+    signal: 'A disciplined alignment check when strategy sounds right but execution feels stuck.',
+    whenToUse: 'Use it after a strategic pivot, transformation, or post-merger program when outcomes depend on organizational coherence.',
+    typicalOutput: 'An alignment gap view spanning strategy, structure, systems, talent, and culture.',
+    watchout: 'Teams often over-index on org charts. The real failures usually sit in incentives, management routines, or shared behaviors.',
+    prompts: ['Which element is quietly undermining the stated strategy?', 'What has to change in how work is managed, not just how boxes are drawn?'],
+    tags: ['Transformation', 'Org alignment']
+  },
+  'issue-trees': {
+    signal: 'The best tool for forcing clarity on what must be true before solving anything.',
+    whenToUse: 'Use it when the team is jumping to recommendations before agreeing on the underlying question or drivers.',
+    typicalOutput: 'A sequenced hypothesis tree showing where to prove or disprove the case.',
+    watchout: 'If every branch is equally deep, the tree is decorative. Prioritize the few branches that could actually change the answer.',
+    prompts: ['Which branch would change the recommendation if it were disproved tomorrow?', 'What symptom is being mistaken for a root cause?'],
+    tags: ['Root cause', 'Hypothesis tree']
+  },
+  pestel: {
+    signal: 'A macro context scan that protects strategy from blind spots outside the four walls.',
+    whenToUse: 'Use it when regulation, technology shifts, social behavior, or capital markets can rewrite the economics of a sector.',
+    typicalOutput: 'A macro risk-and-opportunity map translated into strategic implications.',
+    watchout: 'Avoid laundry lists. Focus only on the external forces that materially alter demand, cost, risk, or right-to-play.',
+    prompts: ['Which external shift could break the current plan fastest?', 'What tailwind is visible now but not yet priced into the strategy?'],
+    tags: ['Macro scan', 'External risk']
+  },
+  'blue-ocean': {
+    signal: 'A reframing device for escaping comparison on the incumbent dimension set.',
+    whenToUse: 'Use it when the category is overcrowded and advantage will not come from marginally better execution on the same rules.',
+    typicalOutput: 'A value innovation thesis and a redesigned customer proposition.',
+    watchout: 'Calling something “new” is not the same as creating new demand. The test is whether customers compare you differently, not whether the pitch sounds novel.',
+    prompts: ['What assumptions does the industry treat as fixed that do not need to be?', 'Where can we raise value while removing cost?'],
+    tags: ['Category creation', 'Value innovation']
+  },
+  'jobs-to-be-done': {
+    signal: 'A customer lens that gets past features and into the underlying progress people are hiring for.',
+    whenToUse: 'Use it when adoption is stalling, messaging feels generic, or innovation is drifting into feature accumulation.',
+    typicalOutput: 'A prioritized set of functional, emotional, and social jobs tied to moments of demand.',
+    watchout: 'Do not confuse stated preferences with causal jobs. The real signal comes from trade-offs people make under constraint.',
+    prompts: ['What progress is the customer actually trying to make?', 'What gets “hired” today as the imperfect substitute?'],
+    tags: ['Customer insight', 'Demand design']
+  },
+  'hypothesis-driven': {
+    signal: 'The operating model for answering hard questions at executive speed.',
+    whenToUse: 'Use it when the data universe is large but the window for decision-making is short and the team must learn selectively.',
+    typicalOutput: 'A prioritized hypothesis set, evidence plan, and explicit decision tests.',
+    watchout: 'A hypothesis is not a belief to defend. Teams fail when they gather proof for their favorite answer instead of disconfirming it.',
+    prompts: ['What would we need to see to abandon this point of view?', 'Which two analyses would collapse uncertainty fastest?'],
+    tags: ['Analytical speed', 'Decision acceleration']
+  },
+  'decision-matrix': {
+    signal: 'A transparent way to make trade-offs visible when preferences are competing.',
+    whenToUse: 'Use it when leaders agree on options but disagree on the basis for choosing among them.',
+    typicalOutput: 'A weighted evaluation table with explicit criteria and sensitivity to assumptions.',
+    watchout: 'Do not hide politics behind fake precision. The matrix is strongest when the weighting debate is surfaced, not buried.',
+    prompts: ['What criteria truly matter to the outcome versus to stakeholder comfort?', 'If we changed one weight materially, would the recommendation survive?'],
+    tags: ['Choice architecture', 'Trade-off transparency']
+  },
+  'scenario-planning': {
+    signal: 'A hedge against single-point forecasts masquerading as strategy.',
+    whenToUse: 'Use it when uncertainty is irreducible and resilience matters more than predicting the exact future.',
+    typicalOutput: 'A bounded set of scenarios, trigger indicators, and contingent strategic moves.',
+    watchout: 'Scenarios become theater when they are not tied to signposts or no-regret moves. Keep them actionable.',
+    prompts: ['Which uncertainty matters most to enterprise value?', 'What move is robust across all plausible futures?'],
+    tags: ['Resilience', 'Strategic optionality']
+  },
+  'stakeholder-mapping': {
+    signal: 'An influence map for avoiding avoidable political failure.',
+    whenToUse: 'Use it when a sound answer still needs sponsorship, sequencing, and coalition-building to survive contact with reality.',
+    typicalOutput: 'A power-interest map with engagement strategy, messaging, and owner actions.',
+    watchout: 'Do not reduce stakeholders to a static quadrant. Power shifts over time, especially around funding, regulation, and public scrutiny.',
+    prompts: ['Who can quietly stall this even if they never oppose it in public?', 'What does each critical stakeholder need to hear, see, or own?'],
+    tags: ['Influence strategy', 'Change adoption']
+  },
+  'pyramid-principle': {
+    signal: 'The answer-first communication format executives reward immediately.',
+    whenToUse: 'Use it for CEO updates, board papers, steering committees, or any moment where attention is scarce and stakes are high.',
+    typicalOutput: 'A top-down storyline with recommendation, supporting arguments, and evidence hierarchy.',
+    watchout: 'If the top line is vague, the whole pyramid collapses. Lead with the real answer, not a topic heading in disguise.',
+    prompts: ['What is the single sentence the sponsor should repeat after this meeting?', 'Which three arguments make the answer believable enough to act on?'],
+    tags: ['Executive communication', 'Storylining']
+  },
+  'confirmation-bias': {
+    signal: 'A warning flag whenever the team loves an answer before it has earned it.',
+    whenToUse: 'Use it in contentious cases, founder-led environments, or turnaround situations where strong narratives can overpower contradictory evidence.',
+    typicalOutput: 'A counter-hypothesis list, disconfirming evidence review, or red-team challenge.',
+    watchout: 'Bias management is not about adding more data; it is about deliberately seeking the data that could embarrass the current thesis.',
+    prompts: ['What evidence would make us materially change course?', 'Whose perspective has the team not wanted to hear?'],
+    tags: ['Debiasing', 'Red teaming']
+  },
+  'sunk-cost-fallacy': {
+    signal: 'A reset mechanism for separating future value from past investment.',
+    whenToUse: 'Use it when a project, product, or deal continues mainly because so much has already been spent on it.',
+    typicalOutput: 'A forward-looking continue-stop-pivot recommendation grounded in future economics.',
+    watchout: 'Teams often frame exit as failure. Reframe it as capital reallocation toward the highest-return use from this point forward.',
+    prompts: ['If we had not invested to date, would we start this today?', 'What opportunity cost are we accepting by continuing?'],
+    tags: ['Capital allocation', 'Portfolio pruning']
+  },
+  'status-quo-bias': {
+    signal: 'The silent force that makes mediocre strategies look safer than bold but rational change.',
+    whenToUse: 'Use it when leaders verbally support change but repeatedly defer, dilute, or phase it into irrelevance.',
+    typicalOutput: 'A change-friction diagnosis and a reframed case for action.',
+    watchout: 'Do not label every concern as resistance. Separate legitimate transition risk from emotional attachment to the current state.',
+    prompts: ['What is the organization really protecting by not moving?', 'How do we make the cost of inaction impossible to ignore?'],
+    tags: ['Change adoption', 'Decision inertia']
+  }
+};
+
+function getGenericDetails(item, category) {
+  const genericByCategory = {
+    framework: {
+      signal: 'A strategic lens for making a complex question easier to size, segment, and explain.',
+      whenToUse: 'Use it when leadership needs a shared structure before investing in deeper analysis.',
+      typicalOutput: 'A sharper market view, issue structure, or strategic option set.',
+      watchout: 'A framework should clarify the decision, not replace judgment or context.',
+      prompts: ['What decision becomes clearer if we apply this lens well?', 'Where could this structure oversimplify the real economics?'],
+      tags: ['Strategy', 'Problem framing']
+    },
+    bias: {
+      signal: 'A debiasing lens for protecting executive judgment from noise, habit, or overconfidence.',
+      whenToUse: 'Use it when a decision feels emotionally loaded, politically charged, or suspiciously easy.',
+      typicalOutput: 'A cleaner discussion, a challenge list, or a reframed decision process.',
+      watchout: 'Naming a bias is only useful if it changes the way evidence is gathered or choices are made.',
+      prompts: ['Where might judgment be distorted here?', 'What process guardrail would lower the risk of this bias?'],
+      tags: ['Decision quality', 'Judgment']
+    },
+    tool: {
+      signal: 'A practical mechanism for turning analysis into traction and next actions.',
+      whenToUse: 'Use it when the team needs a repeatable way to investigate, compare, or align around a problem.',
+      typicalOutput: 'A tested hypothesis, clearer recommendation, or more disciplined execution plan.',
+      watchout: 'Tools create value only when linked to a real decision owner and operating cadence.',
+      prompts: ['How would this tool improve the quality or speed of the decision?', 'What output from this tool would materially change the next step?'],
+      tags: ['Execution', 'Operating rhythm']
+    }
+  };
+
+  return genericByCategory[category];
+}
+
+function enrichConcept(item, category) {
+  const details = {
+    ...getGenericDetails(item, category),
+    ...(CONCEPT_DETAILS[item.id] || {})
+  };
+
+  return {
+    ...item,
+    category,
+    categoryLabel: CATEGORY_CONFIG[category].label,
+    executiveLens: details.signal,
+    whenToUse: details.whenToUse,
+    typicalOutput: details.typicalOutput,
+    watchout: details.watchout,
+    prompts: details.prompts,
+    tags: details.tags
+  };
+}
+
 class ConsultingDeck {
   constructor() {
-    this.allConcepts = [
-      ...FRAMEWORKS.map(f => ({...f, category: 'framework'})),
-      ...BIASES.map(b => ({...b, category: 'bias'})),
-      ...TOOLS.map(t => ({...t, category: 'tool'}))
-    ];
+    this.frameworks = FRAMEWORKS.map(item => enrichConcept(item, 'framework'));
+    this.biases = BIASES.map(item => enrichConcept(item, 'bias'));
+    this.tools = TOOLS.map(item => enrichConcept(item, 'tool'));
+    this.allConcepts = [...this.frameworks, ...this.biases, ...this.tools];
+    this.conceptsById = new Map(this.allConcepts.map(item => [item.id, item]));
     this.expandedCards = new Set();
-    this.quizAnswers = {};
-    this.searchQuery = '';
+    this.visitedCards = new Set(this.readStorageArray('consulting-playbook-visited'));
+    this.quizAnswers = this.readStorageObject('consulting-playbook-quiz-answers');
     this.init();
   }
 
@@ -856,32 +1080,134 @@ class ConsultingDeck {
     this.render();
     this.setupEventListeners();
     this.setupScrollAnimations();
+    this.restoreQuizState();
+    this.updateProgress();
+  }
+
+  readStorageArray(key) {
+    try {
+      const value = window.localStorage.getItem(key);
+      return value ? JSON.parse(value) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  readStorageObject(key) {
+    try {
+      const value = window.localStorage.getItem(key);
+      return value ? JSON.parse(value) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  writeStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      return;
+    }
   }
 
   render() {
     const app = document.getElementById('app');
-    if (!app) return; // safety
-    app.innerHTML = this.renderHero() + 
-      this.renderStickyNav() + 
-      this.renderSection('🧩', 'Consulting Frameworks', 'The essential thinking tools used by McKinsey, BCG, and Bain consultants worldwide', FRAMEWORKS, 'framework') + 
-      this.renderSection('🧠', 'Decision Biases', 'Mental traps that trick even the smartest people into making bad decisions', BIASES, 'bias') + 
-      this.renderSection('🛠️', 'Problem-Solving Tools', 'Practical techniques to crack any problem like a pro', TOOLS, 'tool') + 
-      this.renderFooter();
+    if (!app) return;
+
+    app.innerHTML = [
+      this.renderHero(),
+      this.renderExecutiveBrief(),
+      this.renderPriorityStrip(),
+      this.renderStickyNav(),
+      this.renderPathways(),
+      this.renderSection('🧩', 'Consulting Frameworks', 'The canonical strategy structures used to frame the question before the room races to an answer.', this.frameworks, 'framework'),
+      this.renderSection('🧠', 'Decision Biases', 'The judgment traps that quietly erode strategy quality, capital allocation, and stakeholder trust.', this.biases, 'bias'),
+      this.renderSection('🛠️', 'Problem-Solving Tools', 'The working methods that help elite teams turn ambiguity into evidence, alignment, and action.', this.tools, 'tool'),
+      this.renderFooter()
+    ].join('');
   }
 
   renderHero() {
     return `<section id="hero">
-      <div class="hero-content">
-        <h1 class="hero-title">The Consulting Playbook</h1>
-        <p class="hero-subtitle">Every framework, bias & tool used by the world's top consultants — explained like you're 10 🎒</p>
-        <div class="hero-search-container">
-          <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search any concept..." autocomplete="off">
-          <div class="search-results-dropdown" id="searchDropdown"></div>
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Boardroom-grade strategy pattern library</span>
+          <h1 class="hero-title">The consulting playbook, elevated from explainer to executive operating system.</h1>
+          <p class="hero-subtitle">32 classic concepts reframed for sharper diagnosis, better decisions, and cleaner communication—so the work feels closer to a top-tier strategy briefing than a study guide.</p>
+          <div class="hero-actions">
+            <button class="hero-action primary" data-scroll-target="pathways">Start with strategic pathways</button>
+            <button class="hero-action secondary" data-scroll-target="frameworks">Browse the full library</button>
+          </div>
+          <div class="hero-search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search a framework, bias, tool, or use case…" autocomplete="off">
+            <div class="search-results-dropdown" id="searchDropdown"></div>
+          </div>
+          <div class="hero-trust-bar">
+            <span>Answer-first</span>
+            <span>Evidence-backed</span>
+            <span>Decision-oriented</span>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div class="stat-item"><span class="stat-number">${FRAMEWORKS.length}</span><span class="stat-label">Frameworks</span></div>
-          <div class="stat-item"><span class="stat-number">${BIASES.length}</span><span class="stat-label">Biases</span></div>
-          <div class="stat-item"><span class="stat-number">${TOOLS.length}</span><span class="stat-label">Tools</span></div>
+        <aside class="hero-briefing-panel">
+          <div class="briefing-panel-header">
+            <span class="section-label">Partner briefing</span>
+            <h2>How high-performing teams use this</h2>
+            <p>Not as a glossary—as a system for structuring a problem, stress-testing judgment, and landing a recommendation.</p>
+          </div>
+          <div class="briefing-metrics">
+            <div class="briefing-metric"><span class="metric-value">${this.allConcepts.length}</span><span class="metric-label">Core concepts</span></div>
+            <div class="briefing-metric"><span class="metric-value">3</span><span class="metric-label">Strategic lenses</span></div>
+            <div class="briefing-metric"><span class="metric-value">1</span><span class="metric-label">Operating rhythm</span></div>
+          </div>
+          <div class="briefing-focus-list">
+            ${BOARDROOM_PRIORITIES.map(id => {
+              const concept = this.conceptsById.get(id);
+              return `<button class="focus-chip" data-card-target="${concept.id}">${concept.emoji} ${concept.name}</button>`;
+            }).join('')}
+          </div>
+        </aside>
+      </div>
+    </section>`;
+  }
+
+  renderExecutiveBrief() {
+    return `<section class="executive-brief">
+      <div class="executive-brief-grid">
+        <div class="executive-brief-card">
+          <span class="section-label">Operating cadence</span>
+          <h2>Use the playbook in the same sequence elite teams do.</h2>
+          <div class="brief-steps">
+            <div class="brief-step"><span class="step-index">01</span><div><strong>Frame the question</strong><p>Use frameworks to define the economic logic of the problem before launching analyses.</p></div></div>
+            <div class="brief-step"><span class="step-index">02</span><div><strong>Debias the decision</strong><p>Use cognitive traps to challenge false certainty, sunk effort, and political drift.</p></div></div>
+            <div class="brief-step"><span class="step-index">03</span><div><strong>Land the recommendation</strong><p>Use tools to test hypotheses, align stakeholders, and communicate crisply.</p></div></div>
+          </div>
+        </div>
+        <div class="executive-brief-card emphasis">
+          <span class="section-label">What good looks like</span>
+          <h2>Every concept is translated into decision value.</h2>
+          <ul class="value-list">
+            <li><strong>Executive lens:</strong> why the concept matters in a real strategy setting.</li>
+            <li><strong>When to use:</strong> the meeting, choice, or moment where it earns its keep.</li>
+            <li><strong>Failure mode:</strong> the misuse that top teams actively avoid.</li>
+            <li><strong>Prompt set:</strong> questions that sharpen the room instead of decorate the slide.</li>
+          </ul>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  renderPriorityStrip() {
+    return `<section class="priority-strip">
+      <div class="priority-strip-inner">
+        <div>
+          <span class="section-label">Fast start</span>
+          <h2>If you only review six concepts, start here.</h2>
+        </div>
+        <div class="priority-chip-row">
+          ${BOARDROOM_PRIORITIES.map(id => {
+            const concept = this.conceptsById.get(id);
+            return `<button class="priority-chip" data-card-target="${concept.id}">${concept.emoji} ${concept.name}</button>`;
+          }).join('')}
         </div>
       </div>
     </section>`;
@@ -895,141 +1221,200 @@ class ConsultingDeck {
     </div></div></nav>`;
   }
 
-  renderSection(emoji, title, description, items, category) {
-    return `<section class="category-section" id="${category}s">
-      <div class="section-header">
-        <span class="section-icon">${emoji}</span>
-        <h2 class="section-title">${title}</h2>
-        <p class="section-description">${description}</p>
+  renderPathways() {
+    return `<section class="strategic-pathways" id="pathways">
+      <div class="section-header compact">
+        <span class="section-icon">🧭</span>
+        <h2 class="section-title">Strategic pathways</h2>
+        <p class="section-description">Choose the route that matches the work in front of you, then dive into the concepts that move the answer forward fastest.</p>
       </div>
-      <div class="cards-grid">${items.map((item, i) => this.renderCard(item, category, i)).join('')}</div>
+      <div class="pathways-grid">
+        ${STRATEGIC_PATHS.map(path => `
+          <article class="pathway-card">
+            <span class="section-label">Recommended route</span>
+            <h3>${path.title}</h3>
+            <p>${path.summary}</p>
+            <div class="pathway-links">
+              ${path.concepts.map(id => {
+                const concept = this.conceptsById.get(id);
+                return `<button class="pathway-link" data-card-target="${concept.id}">${concept.name}</button>`;
+              }).join('')}
+            </div>
+          </article>
+        `).join('')}
+      </div>
     </section>`;
   }
 
-  renderCard(item, category, index) {
-    return `<div class="concept-card ${category}" id="card-${item.id}" style="animation-delay: ${index * 0.1}s">
-      <div class="card-header" onclick="deck.toggleCard('${item.id}')">
+  renderSection(emoji, title, description, items, category) {
+    const config = SECTION_CONFIG[category];
+
+    return `<section class="category-section" id="${category}s">
+      <div class="section-header">
+        <span class="section-icon">${emoji}</span>
+        <span class="section-eyebrow">${config.eyebrow}</span>
+        <h2 class="section-title">${title}</h2>
+        <p class="section-description">${description}</p>
+        <p class="section-metric">${config.metric}</p>
+      </div>
+      <div class="cards-grid">${items.map((item, index) => this.renderCard(item, index)).join('')}</div>
+    </section>`;
+  }
+
+  renderCard(item, index) {
+    return `<article class="concept-card ${item.category}" id="card-${item.id}" style="animation-delay: ${index * 0.05}s">
+      <div class="card-header js-card-toggle" data-card-id="${item.id}" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-topbar">
+          <span class="card-category-badge">${item.categoryLabel}</span>
+          <span class="card-signal">${item.tags.join(' • ')}</span>
+        </div>
         <span class="card-emoji">${item.emoji}</span>
-        <div><h3 class="card-title">${item.name}</h3><p class="card-tagline">${item.tagline}</p></div>
-        <button class="card-expand-btn" aria-label="Expand">▼</button>
+        <div class="card-title-block">
+          <h3 class="card-title">${item.name}</h3>
+          <p class="card-tagline">${item.tagline}</p>
+        </div>
+        <p class="card-preview">${item.executiveLens}</p>
+        <button class="card-expand-btn" type="button" aria-label="Open ${item.name} briefing">Open briefing</button>
       </div>
       <div class="card-body" id="body-${item.id}">
-        <div class="analogy-box">🧒 <strong>Think of it like:</strong> ${item.analogy}</div>
-        <div class="explanation-section"><div class="section-label">📚 What is it?</div><p>${item.explanation}</p></div>
-        ${item.diagramHTML ? `<div class="diagram-container"><div class="section-label">🎨 See it in action</div>${item.diagramHTML}</div>` : ''}
-        <div class="real-world-section">
-          <div class="money-saved"><div class="section-label">💰 Saved Big Money</div><div class="rw-company">${item.realWorld.saved.company}</div><div class="rw-amount">${item.realWorld.saved.amount}</div><div class="rw-story">${item.realWorld.saved.story}</div></div>
-          <div class="money-lost"><div class="section-label">💸 Cost Big Money</div><div class="rw-company">${item.realWorld.cost.company}</div><div class="rw-amount">${item.realWorld.cost.amount}</div><div class="rw-story">${item.realWorld.cost.story}</div></div>
+        <div class="analogy-box">🧠 <strong>Mental model:</strong> ${item.analogy}</div>
+        <div class="card-detail-grid">
+          <div class="detail-panel"><div class="section-label">Executive lens</div><p>${item.explanation}</p></div>
+          <div class="detail-panel"><div class="section-label">When it earns its keep</div><p>${item.whenToUse}</p></div>
+          <div class="detail-panel"><div class="section-label">Typical output</div><p>${item.typicalOutput}</p></div>
+          <div class="detail-panel danger"><div class="section-label">Failure mode to avoid</div><p>${item.watchout}</p></div>
         </div>
-        <div class="quiz-section"><div class="section-label">🧠 Quick Quiz</div><p class="quiz-question">${item.quiz.question}</p><div class="quiz-options">${item.quiz.options.map((opt, i) => `<button class="quiz-option" onclick="deck.checkAnswer('${item.id}', ${i}, ${item.quiz.answer})">${opt}</button>`).join('')}</div><div class="quiz-feedback" id="feedback-${item.id}"></div></div>
+        <div class="prompt-panel">
+          <div class="section-label">Questions to ask in the room</div>
+          <ul class="prompt-list">${item.prompts.map(prompt => `<li>${prompt}</li>`).join('')}</ul>
+        </div>
+        ${item.diagramHTML ? `<div class="diagram-container"><div class="section-label">Visual shorthand</div>${item.diagramHTML}</div>` : ''}
+        <div class="real-world-section">
+          <div class="money-saved"><div class="section-label">Where it created value</div><div class="rw-company">${item.realWorld.saved.company}</div><div class="rw-amount">${item.realWorld.saved.amount}</div><div class="rw-story">${item.realWorld.saved.story}</div></div>
+          <div class="money-lost"><div class="section-label">Where poor use destroyed value</div><div class="rw-company">${item.realWorld.cost.company}</div><div class="rw-amount">${item.realWorld.cost.amount}</div><div class="rw-story">${item.realWorld.cost.story}</div></div>
+        </div>
+        <div class="quiz-section">
+          <div class="section-label">Quick pressure test</div>
+          <p class="quiz-question">${item.quiz.question}</p>
+          <div class="quiz-options">${item.quiz.options.map((opt, optionIndex) => `<button class="quiz-option" type="button" data-card-id="${item.id}" data-option-index="${optionIndex}">${opt}</button>`).join('')}</div>
+          <div class="quiz-feedback" id="feedback-${item.id}"></div>
+        </div>
       </div>
-    </div>`;
+    </article>`;
   }
 
   renderFooter() {
     return `<footer id="footer">
-      <p>Built with 💡 — The Consulting Playbook</p>
+      <p>Built as a premium strategy reference for sharper framing, stronger judgment, and cleaner executive communication.</p>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <p class="progress-text" id="progressText">0 of ${this.allConcepts.length} concepts explored</p>
+      <p class="progress-text" id="progressText">0 of ${this.allConcepts.length} concept briefings explored</p>
     </footer>
-    <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>`;
+    <button id="scroll-top" type="button" aria-label="Scroll to top">↑</button>`;
   }
 
   toggleCard(id) {
     const body = document.getElementById(`body-${id}`);
     const card = document.getElementById(`card-${id}`);
-    const btn = card.querySelector('.card-expand-btn');
-    if (!body || !card || !btn) return;
+    if (!body || !card) return;
 
-    if (this.expandedCards.has(id)) {
+    const header = card.querySelector('.js-card-toggle');
+    const button = card.querySelector('.card-expand-btn');
+    const isExpanded = this.expandedCards.has(id);
+
+    if (isExpanded) {
       this.expandedCards.delete(id);
       body.classList.remove('expanded');
       card.classList.remove('expanded');
-      btn.textContent = '▼';
+      if (button) button.textContent = 'Open briefing';
+      if (header) header.setAttribute('aria-expanded', 'false');
     } else {
       this.expandedCards.add(id);
+      this.visitedCards.add(id);
+      this.writeStorage('consulting-playbook-visited', [...this.visitedCards]);
       body.classList.add('expanded');
       card.classList.add('expanded');
-      btn.textContent = '▲';
+      if (button) button.textContent = 'Collapse briefing';
+      if (header) header.setAttribute('aria-expanded', 'true');
     }
+
     this.updateProgress();
   }
 
   checkAnswer(id, selected, correct) {
     const feedback = document.getElementById(`feedback-${id}`);
     const card = document.getElementById(`card-${id}`);
+    if (!feedback || !card) return;
+
     const options = card.querySelectorAll('.quiz-option');
-    options.forEach((opt, i) => {
-      opt.disabled = true;
-      if (i === correct) opt.classList.add('correct');
-      if (i === selected && selected !== correct) opt.classList.add('wrong');
+    options.forEach((option, index) => {
+      option.disabled = true;
+      option.classList.remove('correct', 'wrong');
+      if (index === correct) option.classList.add('correct');
+      if (index === selected && selected !== correct) option.classList.add('wrong');
     });
-    feedback.textContent = selected === correct ? '🎉 Correct! You\'re thinking like a consultant!' : `❌ Not quite! The correct answer is highlighted in green.`;
+
+    feedback.textContent = selected === correct
+      ? 'Correct — that is the option a disciplined team would choose.'
+      : 'Not quite — review the highlighted answer and the executive lens above.';
     feedback.className = `quiz-feedback ${selected === correct ? 'correct' : 'wrong'}`;
+
+    this.quizAnswers[id] = selected;
+    this.writeStorage('consulting-playbook-quiz-answers', this.quizAnswers);
+  }
+
+  restoreQuizState() {
+    this.allConcepts.forEach(item => {
+      const selected = this.quizAnswers[item.id];
+      if (typeof selected === 'number') {
+        this.checkAnswer(item.id, selected, item.quiz.answer);
+      }
+    });
   }
 
   updateProgress() {
-    const explored = this.expandedCards.size;
+    const explored = this.visitedCards.size;
     const total = this.allConcepts.length;
     const pct = Math.round((explored / total) * 100);
     const fill = document.getElementById('progressFill');
     const text = document.getElementById('progressText');
+
     if (fill) fill.style.width = `${pct}%`;
-    if (text) text.textContent = `${explored} of ${total} concepts explored (${pct}%)`;
+    if (text) text.textContent = `${explored} of ${total} concept briefings explored (${pct}%)`;
   }
 
-  setupEventListeners() {
-    // Search
-    const input = document.getElementById('searchInput');
+  renderSearchResults(query) {
     const dropdown = document.getElementById('searchDropdown');
-    
-    if (input && dropdown) {
-      input.addEventListener('input', (e) => {
-        const q = e.target.value.toLowerCase().trim();
-        if (q.length < 2) { dropdown.classList.remove('visible'); return; }
-        const matches = this.allConcepts.filter(c => 
-          c.name.toLowerCase().includes(q) || 
-          c.tagline.toLowerCase().includes(q) || 
-          c.analogy.toLowerCase().includes(q)
-        );
-        if (matches.length === 0) { 
-          dropdown.innerHTML = '<div class="search-no-results">No results found</div>'; 
-        } else { 
-          dropdown.innerHTML = matches.map(m => `<div class="search-result-item" onclick="deck.scrollToCard('${m.id}')">${m.emoji} ${m.name}<span class="search-category">${m.category || ''}</span></div>`).join(''); 
-        }
-        dropdown.classList.add('visible');
-      });
-      document.addEventListener('click', (e) => { 
-        if (!e.target.closest('.hero-search-container')) dropdown.classList.remove('visible'); 
-      });
+    if (!dropdown) return;
+
+    if (query.length < 2) {
+      dropdown.classList.remove('visible');
+      dropdown.innerHTML = '';
+      return;
     }
 
-    // Sticky nav
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        const section = document.getElementById(link.dataset.section);
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
+    const matches = this.allConcepts.filter(concept => {
+      const haystack = [
+        concept.name,
+        concept.tagline,
+        concept.analogy,
+        concept.explanation,
+        concept.whenToUse,
+        concept.executiveLens,
+        concept.tags.join(' ')
+      ].join(' ').toLowerCase();
+      return haystack.includes(query);
+    }).slice(0, 8);
 
-    // Scroll to top button & active nav sync
-    window.addEventListener('scroll', () => {
-      const btn = document.getElementById('scroll-top');
-      if (btn) btn.classList.toggle('visible', window.scrollY > 500);
+    dropdown.innerHTML = matches.length
+      ? matches.map(match => `<button class="search-result-item" type="button" data-card-target="${match.id}"><span>${match.emoji} ${match.name}</span><span class="search-category">${match.categoryLabel}</span></button>`).join('')
+      : '<div class="search-no-results">No matching concept found</div>';
 
-      const sections = document.querySelectorAll('.category-section');
-      sections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= 150 && rect.bottom > 150) {
-          navLinks.forEach(l => l.classList.remove('active'));
-          const targetLink = document.querySelector(`.nav-link[data-section="${section.id}"]`);
-          if (targetLink) targetLink.classList.add('active');
-        }
-      });
-    });
+    dropdown.classList.add('visible');
+  }
+
+  jumpToSection(id) {
+    const section = document.getElementById(id);
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   scrollToCard(id) {
@@ -1037,32 +1422,114 @@ class ConsultingDeck {
     const input = document.getElementById('searchInput');
     if (dropdown) dropdown.classList.remove('visible');
     if (input) input.value = '';
-    
+
     const card = document.getElementById(`card-${id}`);
-    if (card) {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (!this.expandedCards.has(id)) this.toggleCard(id);
-      card.classList.add('highlight');
-      setTimeout(() => card.classList.remove('highlight'), 2000);
+    if (!card) return;
+
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!this.expandedCards.has(id)) this.toggleCard(id);
+    card.classList.add('highlight');
+    window.setTimeout(() => card.classList.remove('highlight'), 1800);
+  }
+
+  setupEventListeners() {
+    const input = document.getElementById('searchInput');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    if (input) {
+      input.addEventListener('input', event => {
+        this.renderSearchResults(event.target.value.toLowerCase().trim());
+      });
     }
+
+    document.addEventListener('click', event => {
+      const toggle = event.target.closest('.js-card-toggle');
+      const targetCard = event.target.closest('[data-card-target]');
+      const targetSection = event.target.closest('[data-scroll-target]');
+      const navLink = event.target.closest('.nav-link');
+      const quizOption = event.target.closest('.quiz-option');
+      const scrollTopButton = event.target.closest('#scroll-top');
+      const dropdown = document.getElementById('searchDropdown');
+
+      if (quizOption) {
+        const { cardId, optionIndex } = quizOption.dataset;
+        const concept = this.conceptsById.get(cardId);
+        if (concept) this.checkAnswer(cardId, Number(optionIndex), concept.quiz.answer);
+        return;
+      }
+
+      if (targetCard) {
+        this.scrollToCard(targetCard.dataset.cardTarget);
+        return;
+      }
+
+      if (targetSection) {
+        this.jumpToSection(targetSection.dataset.scrollTarget);
+        return;
+      }
+
+      if (navLink) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        navLink.classList.add('active');
+        this.jumpToSection(navLink.dataset.section);
+        return;
+      }
+
+      if (toggle) {
+        this.toggleCard(toggle.dataset.cardId);
+        return;
+      }
+
+      if (scrollTopButton) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (dropdown && !event.target.closest('.hero-search-container')) {
+        dropdown.classList.remove('visible');
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      const toggle = event.target.closest('.js-card-toggle');
+      if (toggle && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        this.toggleCard(toggle.dataset.cardId);
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const button = document.getElementById('scroll-top');
+      if (button) button.classList.toggle('visible', window.scrollY > 500);
+
+      const sections = document.querySelectorAll('.category-section');
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 150 && rect.bottom > 150) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const target = document.querySelector(`.nav-link[data-section="${section.id}"]`);
+          if (target) target.classList.add('active');
+        }
+      });
+    });
   }
 
   setupScrollAnimations() {
-    if (typeof IntersectionObserver !== 'undefined') {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.concept-card').forEach(card => observer.observe(card));
-    }
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.concept-card, .pathway-card, .executive-brief-card').forEach(element => observer.observe(element));
   }
 }
 
-// Initialize on DOM load if not already ready, otherwise init immediately
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => { window.deck = new ConsultingDeck(); });
 } else {
